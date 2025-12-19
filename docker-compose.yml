@@ -1,0 +1,8 @@
+# docker-compose の設定ファイル（複数コンテナをまとめて管理できる）
+services:                    # 起動したいコンテナ群（サービス）を書く
+  app:                       # サービス名（好きな名前でOK）
+    build: .                 # このフォルダの Dockerfile からイメージを作る
+    container_name: myapp    # コンテナに付ける名前（任意）
+    ports:                   # ポートの穴あけ（PC:コンテナ）
+      - "3000:3000"          # PCの3000 → コンテナの3000
+    restart: unless-stopped  # PC再起動などのとき自動で立ち上げ直す（任意）
